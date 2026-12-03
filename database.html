@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karyawan – Prudent Media 01</title>
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6FA;--surface:#FFFFFF;--ink:#171A2E;--muted:#5A5F7A;--line:#DADDEA;--brand:#2B3FD6;
+--c-dkv:#C2570C;--c-mplb:#8B1A1A;--c-akl:#9A5B00;--c-tkjt:#5B3FD1;--onc:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0F1120;--surface:#181B31;--ink:#EDEEF7;--muted:#A3A7C2;--line:#2B2F4D;--brand:#8E9BFF;--c-dkv:#F5A04A;--c-mplb:#E8787A;--c-akl:#E6B04A;--c-tkjt:#9B86FF;--onc:#0F1120}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;line-height:0;text-decoration:none}
+.brand img{height:46px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:4px;margin-left:auto;max-width:100%}
+nav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.dd{position:relative}
+.ddb{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:999px;background:none;color:var(--muted);font:700 15px Figtree,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.ddb:hover,.ddb[aria-expanded="true"]{color:var(--ink)}
+.ddb svg{width:16px;height:16px;transition:transform .25s ease}
+.ddb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ddm{position:absolute;top:calc(100% + 10px);left:0;z-index:20;min-width:150px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 22px 40px -18px rgba(0,0,0,.4);display:grid;gap:2px;transform-origin:top left}
+.ddm[hidden]{display:none}
+.ddm a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;line-height:1.3;white-space:normal}
+.ddm a:hover{background:var(--bg);color:var(--ink)}
+.ddm i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.ddm b{display:block;font-weight:800;font-size:16px}
+@media (prefers-reduced-motion:no-preference){@keyframes ddin{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}.ddm{animation:ddin .22s cubic-bezier(.2,.7,.2,1)}}
+.tg{margin-left:4px;width:40px;height:40px;flex:none;border:1.5px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.tg:hover{border-color:var(--ink)}.tg svg{width:20px;height:20px}
+main{max-width:1100px;margin:0 auto;padding:40px 20px 72px}
+.hero2{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;min-height:300px;padding:clamp(24px,5vw,56px);border-radius:26px;color:var(--onc);overflow:hidden;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.22),transparent 55%),var(--c)}
+.hero2.one{grid-template-columns:1fr}
+.hero2 .abbr{display:block;font:800 clamp(64px,12vw,128px)/.95 "Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.03em}
+.hero2 h1{font-size:clamp(26px,4.6vw,48px);font-weight:800;margin-top:10px;max-width:18ch}
+.hero2 p{margin:14px 0 0;font-size:19px;max-width:40ch;opacity:.92}
+.pill{display:inline-block;background:var(--onc);color:var(--c);font-weight:700;font-size:15px;line-height:1.3;padding:6px 16px;border-radius:999px}
+.pphoto{justify-self:end;width:min(100%,270px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;position:relative;background:color-mix(in srgb,var(--surface) 88%,var(--c));border:4px solid var(--onc);box-shadow:0 22px 40px -22px rgba(0,0,0,.5)}
+.ph2{position:relative;aspect-ratio:4/5;background:color-mix(in srgb,var(--c) 14%,var(--surface));overflow:hidden}
+.pphoto .ini,.ph2 .ini{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(44px,9vw,72px) "Bricolage Grotesque",Figtree,sans-serif;color:var(--c)}
+.pphoto img,.ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+h2.sec{font-size:clamp(26px,4vw,36px);margin:56px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.emp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;overflow:hidden;text-decoration:none}
+.emp .eb{padding:16px 18px 20px}
+.emp b{display:block;font:800 19px/1.2 "Bricolage Grotesque",Figtree,sans-serif}
+.emp .jb{display:block;font-weight:700;color:var(--c);font-size:15.5px;margin-top:6px;line-height:1.35}
+.emp small{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.col{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:22px}
+.col span{display:block;color:var(--muted);font-size:15px;font-weight:700}
+.col b{display:block;font:800 clamp(24px,3.4vw,30px)/1.15 "Bricolage Grotesque",Figtree,sans-serif;margin-top:6px;word-break:break-word}
+.others{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.others a{padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;text-decoration:none;font-weight:700}
+.others a:hover{border-color:var(--ink)}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:18px 20px;color:var(--muted)}
+footer{max-width:1100px;margin:0 auto;padding:28px 20px 40px;margin-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.flogo img{height:34px;width:auto;display:block}
+.fbar p{margin:0;line-height:1.5}
+.fbar a{font-weight:700;color:var(--ink)}
+.logo-d{display:none!important}
+:root[data-theme="dark"] .logo-l{display:none!important}
+:root[data-theme="dark"] .logo-d{display:block!important}
+@media (max-width:640px){.bar{flex-wrap:wrap;gap:4px 12px}.tg{margin-left:auto}nav{order:3;width:calc(100% + 14px);margin-left:-14px}.hero2{grid-template-columns:1fr;min-height:0}.pphoto{justify-self:start;order:-1;width:min(100%,220px)}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.emp .eb{padding:12px 12px 16px}.emp b{font-size:16.5px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+::view-transition-group(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+nav a,.others a,.tg,.emp,.col,.tg svg{transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
+html.tt,html.tt *{transition:background-color .5s ease,color .5s ease,border-color .5s ease!important}
+.hero2>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.emp,.col{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.emp:nth-child(3n+2){animation-delay:.06s}.emp:nth-child(3n){animation-delay:.12s}
+.tg:active{transform:scale(.95)}
+@media (hover:hover){.emp:hover{transform:translateY(-5px);box-shadow:0 16px 30px -20px rgba(0,0,0,.35)}.tg:hover svg{transform:rotate(30deg)}}}
+
+.ddm.r{left:auto;right:0;min-width:240px;max-width:calc(100vw - 32px);transform-origin:top right}
+@media (max-width:640px){nav{gap:0;flex-wrap:wrap}nav>a,.dd>.ddb{padding:8px 10px;font-size:14.5px;gap:4px}}
+@media (max-width:400px){nav>a,.dd>.ddb{padding:8px 7px;font-size:14px}.ddb svg{width:14px;height:14px}}
+@media (max-width:640px){.dd{position:static}.ddm,.ddm.r{left:16px;right:16px;min-width:0;max-width:none;top:calc(100% + 2px);transform-origin:top center}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="index.html#beranda" aria-label="Prudent Media 01 – Beranda"><img class="logo-l" src="images/logo-prudent-media.png" alt="Prudent Media 01"><img class="logo-d" src="images/logo-prudent-media-dark.png" alt="" aria-hidden="true"></a>
+<nav id="nav" aria-label="Menu utama"></nav><button class="tg" id="tg" type="button"></button></div></header>
+<main id="app"></main>
+<footer><div class="fbar"><span class="flogo"><img class="logo-l" src="images/logo-prudent-media.png" alt="Prudent Media 01"><img class="logo-d" src="images/logo-prudent-media-dark.png" alt="" aria-hidden="true"></span><p>Prudent Media 01<br><a href="mailto:prudentmedia01@gmail.com">prudentmedia01@gmail.com</a></p></div></footer>
+<script>
+// Ubah data di sini. Satu karyawan = satu halaman (alamat #nama-karyawan, dibuat otomatis dari nama).
+// foto: isi dengan path gambar atau data:image/... (base64). Foto tidak bisa diganti lewat web.
+var EMP = [
+  { nama: "Abi Refky Baehaqi", nis: "1254403", nisn: "0099008546", jabatan: "Staff Marketing", kelas: "XI DKV", foto: "images/abi.jpeg" },
+  { nama: "Adilla Khairana Zahira", nis: "---", nisn: "0112799059", jabatan: "Staff Kreatif", kelas: "XI DKV", foto: "images/adilla.jpeg" },
+  { nama: "Adnan Rizky", nis: "20606893", nisn: "3091339901", jabatan: "Koordinator Keuangan", kelas: "XI AKL", foto: "images/adnan.jpeg" },
+  { nama: "Adzkia Khoirunnnisa", nis: "---", nisn: "3102353703", jabatan: "Staff Sekretaris", kelas: "XI MPLB", foto: "images/WhatsApp Image 2026-12-01 at 12.30.42.jpeg" },
+  { nama: "Alifa Talita Sakhi", nis: "10264607", nisn: "0103463599", jabatan: "Staff Marketing", kelas: "XI TKJ 2", foto: "images/alifa.jpeg" },
+  { nama: "Alika Regina Putri", nis: "---", nisn: "3111520871", jabatan: "Staff Media Produksi", kelas: "X MPLB 2", foto: "images/alika.jpeg" },
+  { nama: "Annisa Luthfiah Azzahra", nis: "10264570", nisn: "0112085145", jabatan: "Staff Media Produksi", kelas: "X DKV", foto: "images/pia.png" },
+  { nama: "Ardan Lukman", nis: "1254486", nisn: "0093668993", jabatan: "Koordinator IT", kelas: "XI TJKT 1", foto: "images/ardan.jpeg" },
+  { nama: "Cley Nova Caliesta", nis: "---", nisn: "0107048872", jabatan: "Staff Marketing", kelas: "X TJKT 2", foto: "images/kley_nova.jpeg" },
+  { nama: "Habibi Radytia Putro Widodo", nis: "1244384", nisn: "0098578870", jabatan: "Koordinator Kreatif", kelas: "XII DKV", foto: "images/Habibi.png" },
+  { nama: "Keysha Altafunnisa", nis: "1244278", nisn: "0083695557", jabatan: "Ketua", kelas: "XII AKL", foto: "images/kesya a.jpeg" },
+  { nama: "Keysya Ramadhani", nis: "1244360", nisn: "0082256562", jabatan: "Sekretaris", kelas: "XII MPLB", foto: "images/keysa r.jpeg" },
+  { nama: "M Naufal Nur Rizky", nis: "10264705", nisn: "3104867057", jabatan: "Staff Humas", kelas: "X TJKT 1", foto: "images/naufal.jpeg" },
+  { nama: "M Rafly Ramadhan", nis: "---", nisn: "---", jabatan: "Staf Marketing", kelas: "X AKL", foto: "images/rafly.jpeg" },
+  { nama: "Maulida Fitri", nis: "---", nisn: "0118312592", jabatan: "Resepsionis", kelas: "X MPLB 1", foto: "images/maulida_fitri.jpeg" },
+  { nama: "Muhammad Farhan Kamil", nis: "1244349", nisn: "---", jabatan: "Koordinator Media Produksi", kelas: "XII DKV", foto: "images/farhan.jpeg" },
+  { nama: "Muhammad Rizky Alfahri", nis: "---", nisn: "3101878941", jabatan: "Staff Kreatif", kelas: "X DKV", foto: "images/pahri.jpeg" },
+  { nama: "Muhammad Zainudin", nis: "1254526", nisn: "0096109780", jabatan: "Koordinator Humas", kelas: "XI TJKT 2", foto: "images/zainudin.jpeg" },
+  { nama: "Mutiara Jehovanisi Saragih", nis: "---", nisn: "0096607938", jabatan: "Staff Media Produksi", kelas: "XI DKV", foto: "images/mutiara.jpeg" },
+  { nama: "Niken Dwi Larassati", nis: "1254384", nisn: "---", jabatan: "Koordinasi Marketing", kelas: "XI AKL", foto: "images/niken.jpeg" },
+  { nama: "Nur Rohimatusyifa", nis: "---", nisn: "0111695559", jabatan: "Staff Kreatif", kelas: "X DKV", foto: "images/nursyifa.jpeg" },
+  { nama: "Sabilillah Putri", nis: "---", nisn: "3098841951", jabatan: "Staff HRD", kelas: "XI MPLB", foto: "images/salsabillah.jpeg" },
+  { nama: "Satria Fadhillah Ramadhan", nis: "---", nisn: "0107426729", jabatan: "Staff IT", kelas: "X TJKT 1", foto: "images/satria.jpeg" },
+  { nama: "Tsauri Fajri afifi", nis: "1254527", nisn: "0092117289", jabatan: "Staff IT", kelas: "XI TJKT 2", foto: "images/afif.jpeg" },
+  { nama: "Unsi Fitriah", nis: "1244332", nisn: "0086159421", jabatan: "HRD", kelas: "XII MPLB", foto: "images/unsi.jpeg" },
+  { nama: "Zahra Khoirunnisa", nis: "---", nisn: "0105380178", jabatan: "Staff Humas", kelas: "X MPLB 2", foto: "images/zahra.jpeg" },
+  { nama: "Abdullah hasan khan", nis: "---", nisn: "3101537487", jabatan: "Staff Humas", kelas: "X TKJ 1", foto: "images/hasan.jpeg" },
+  { nama: "Ahmad Akbar athaillah", nis: "---", nisn: "0105773479", jabatan: "Staff Marketing", kelas: "X TKJ 1", foto: "images/akbar.jpeg" },
+  { nama: "Afifah Zahirah", nis: "10264531", nisn: "0104926033", jabatan: "Staff Keuangan", kelas: "X AKL", foto: "images/afifah.jpeg" },
+];
+EMP.sort(function(a,b){return a.nama.trim().localeCompare(b.nama.trim(),"id",{sensitivity:"base"})}); // urut abjad otomatis
+var J={
+ akl:{c:"--c-akl",n:"AKL",f:"Akuntansi dan Keuangan Lembaga"},
+ dkv:{c:"--c-dkv",n:"DKV",f:"Desain Komunikasi Visual"},
+ mplb:{c:"--c-mplb",n:"MPLB",f:"Manajemen Perkantoran dan Layanan Bisnis"},
+ tkjt:{c:"--c-tkjt",n:"TJKT",f:"Teknik Jaringan Komputer dan Telekomunikasi"}
+};
+var ORDER=["akl","dkv","mplb","tkjt"];
+var app=document.getElementById("app"),nav=document.getElementById("nav");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function slug(n){return String(n).trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+function initials(n){return n.trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()}
+function jur(k){var u=String(k).toUpperCase();return /AKL/.test(u)?"akl":/DKV/.test(u)?"dkv":/MPLB/.test(u)?"mplb":/TJKT|TKJ/.test(u)?"tkjt":null}
+function col(e){var j=jur(e.kelas);return j?'var('+J[j].c+')':'var(--brand)'}
+function photo(e){var n=e.nama.trim();return '<span class="ini" aria-hidden="true">'+esc(initials(n))+'</span>'+(e.foto?'<img alt="Foto '+esc(n)+'" src="'+esc(encodeURI(e.foto))+'" onerror="this.remove()">':'')}
+function card(e){return '<a class="emp" href="#'+slug(e.nama)+'" style="--c:'+col(e)+'"><div class="ph2">'+photo(e)+'</div><div class="eb"><b>'+esc(e.nama.trim())+'</b><span class="jb">'+esc(e.jabatan)+'</span><small>'+esc(e.kelas.trim())+'</small></div></a>'}
+function list(k){
+ var items=k==="daftar"?EMP:EMP.filter(function(e){return jur(e.kelas)===k});
+ var hero=k==="daftar"
+  ?'<section class="hero2 one" style="--c:var(--brand)"><div><h1>Kenali tim Prudent Media 01.</h1><p>Kartu identitas '+EMP.length+' karyawan: pilih nama untuk melihat jabatan, NIS, NISN, dan kelas.</p></div></section>'
+  :'<section class="hero2 one" style="--c:var('+J[k].c+')"><div><b class="abbr">'+J[k].n+'</b><h1>'+J[k].f+'</h1><p>'+items.length+' karyawan</p></div></section>';
+ return '<div>'+hero+(items.length?'<div class="grid">'+items.map(card).join("")+'</div>':'<div class="empty" style="margin-top:14px">Belum ada karyawan dari jurusan ini.</div>')+'</div>';
+}
+function detail(e,idx){
+ var n=e.nama.trim(),p=EMP[(idx-1+EMP.length)%EMP.length],x=EMP[(idx+1)%EMP.length],j=jur(e.kelas);
+ return '<div style="--c:'+col(e)+'"><section class="hero2"><div><span class="pill">'+esc(e.jabatan)+'</span><h1>'+esc(n)+'</h1><p>Kelas '+esc(e.kelas.trim())+(j?' · '+esc(J[j].f):'')+'</p></div><div class="pphoto">'+photo(e)+'</div></section>'
+  +'<h2 class="sec">Data Karyawan</h2><div class="cols">'
+  +'<div class="col"><span>NIS</span><b>'+esc(e.nis)+'</b></div><div class="col"><span>NISN</span><b>'+esc(e.nisn)+'</b></div>'
+  +'<div class="col"><span>Jabatan</span><b>'+esc(e.jabatan)+'</b></div><div class="col"><span>Kelas</span><b>'+esc(e.kelas.trim())+'</b></div></div>'
+  +'<div class="others"><span>Lihat karyawan lain:</span><a href="#daftar">Semua karyawan</a><a href="#'+slug(p.nama)+'">← '+esc(p.nama.trim())+'</a><a href="#'+slug(x.nama)+'">'+esc(x.nama.trim())+' →</a></div></div>';
+}
+var NAVJ=[["akl","AKL"],["dkv","DKV"],["mplb","MPLB"],["tkjt","TKJ"]];
+nav.innerHTML='<a href="index.html#beranda">Beranda</a>'
+ +'<div class="dd"><button class="ddb" id="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddm">Jurusan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+ +'<div class="ddm" id="ddm" hidden>'+NAVJ.map(function(j){return '<a href="index.html#'+j[0]+'" style="--c:var('+J[j[0]].c+')"><i></i><b>'+j[1]+'</b></a>'}).join("")+'</div></div>'
+  +'<div class="dd"><button class="ddb" id="ddp" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddmp">Panduan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm r" id="ddmp" hidden><a href="telepon.html" style="--c:var(--c-mplb)"><i></i><b>Cara Menerima Telepon</b></a><a href="layanan-resepsionis.html" style="--c:var(--c-dkv)"><i></i><b>Layanan Resepsionis</b></a><a href="sop-penyimpanan-file.html" style="--c:var(--c-akl)"><i></i><b>SOP Penyimpanan File/DOC</b></a><a href="pid.html" style="--c:var(--c-tkjt)"><i></i><b>PID – Papan Interaktif Digital</b></a><a href="bmt.html" style="--c:var(--brand)"><i></i><b>Cara Menabung di BMT</b></a></div></div>'
+  +'<div class="dd"><button class="ddb" id="ddt" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddmt">Tanaman<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm r" id="ddmt" hidden><a href="lili-paris.html" style="--c:var(--p-lili,#2E7D4F)"><i></i><b>Lili Paris</b></a><a href="sirih-gading.html" style="--c:var(--p-sirih,#4F6B0F)"><i></i><b>Sirih Gading</b></a><a href="nanas-kerang.html" style="--c:var(--p-nanas,#8A2F8A)"><i></i><b>Nanas Kerang</b></a><a href="euphorbia-merah.html" style="--c:var(--p-euph,#B3261E)"><i></i><b>Euphorbia Merah</b></a><a href="blue-eye.html" style="--c:var(--p-blue,#1F5FA8)"><i></i><b>Blue Eye</b></a></div></div>'
+ +'<a href="#daftar" aria-current="page">Database</a>';
+function ddSet(open){var b=document.getElementById("ddb"),m=document.getElementById("ddm");b.setAttribute("aria-expanded",open?"true":"false");m.hidden=!open}
+nav.addEventListener("click",function(e){var b=e.target.closest("#ddb");if(b){xdAll(-1);ddSet(b.getAttribute("aria-expanded")!=="true")}});
+document.addEventListener("click",function(e){if(!e.target.closest(".dd"))ddSet(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=document.getElementById("ddb");if(b.getAttribute("aria-expanded")==="true"){ddSet(false);b.focus()}}});
+var XD=[["ddp","ddmp"],["ddt","ddmt"]];
+function xdSet(i,open){var b=document.getElementById(XD[i][0]),m=document.getElementById(XD[i][1]);if(!b||!m)return;b.setAttribute("aria-expanded",open?"true":"false");m.hidden=!open}
+function xdAll(x){XD.forEach(function(_,i){if(i!==x)xdSet(i,false)})}
+nav.addEventListener("click",function(e){XD.forEach(function(d,i){var b=e.target.closest("#"+d[0]);if(b){ddSet(false);xdAll(i);xdSet(i,b.getAttribute("aria-expanded")!=="true")}else if(e.target.closest("#"+d[1]+" a"))xdSet(i,false)})});
+document.addEventListener("click",function(e){if(!e.target.closest(".dd"))xdAll(-1)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){XD.forEach(function(d,i){var b=document.getElementById(d[0]);if(b&&b.getAttribute("aria-expanded")==="true"){xdSet(i,false);b.focus()}})}});
+function doRender(){
+ var k=decodeURIComponent(location.hash.slice(1)),idx=-1;
+ EMP.forEach(function(e,i){if(slug(e.nama)===k)idx=i});
+ var page=idx>=0?"emp":(J[k]?k:"daftar");
+ app.innerHTML=idx>=0?detail(EMP[idx],idx):list(page);
+ document.title=(idx>=0?EMP[idx].nama.trim():page==="daftar"?"Karyawan":J[page].n)+" – Prudent Media 01";
+ window.scrollTo({top:0,behavior:"instant"});
+}
+var tg=document.getElementById("tg"),SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
+function setTheme(t,save){var d=t==="dark";if(save){var h=document.documentElement;h.classList.add("tt");setTimeout(function(){h.classList.remove("tt")},650)}document.documentElement.setAttribute("data-theme",t);tg.innerHTML=d?SUN:MOON;tg.setAttribute("aria-label",d?"Ganti ke mode terang":"Ganti ke mode gelap");tg.title=tg.getAttribute("aria-label");if(save){try{localStorage.setItem("theme",t)}catch(e){}}}
+var st="light";try{st=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){}
+setTheme(st,false);tg.onclick=function(){setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark",true)};
+window.addEventListener("hashchange",function(){if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(doRender);else doRender()});doRender();
+</script>
+</body>
+</html>
