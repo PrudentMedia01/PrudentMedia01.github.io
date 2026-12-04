@@ -123,7 +123,7 @@ html.tt,html.tt *{transition:background-color .5s ease,color .5s ease,border-col
 @media (prefers-reduced-motion:no-preference){.slide{transition:transform .95s cubic-bezier(.65,0,.25,1)}.sctl .dot{transition:width .45s ease,background-color .3s ease}.sctl button{transition:background-color .3s ease,transform .3s ease}.sctl button:hover{background:rgba(10,12,30,.6);transform:scale(1.08)}}
 .apps img.lg{border-radius:0;object-fit:contain}
 .col.wide{grid-column:1/-1}.olist{margin:0;padding-left:1.5em;columns:2 300px;column-gap:48px}.olist li{break-inside:avoid;padding:6px 0 6px 4px;font-weight:500}.olist li::marker{color:var(--c);font-weight:800}
-
+ 
 .brand{display:flex;align-items:center;line-height:0}
 .brand img{height:46px;width:auto;display:block}
 .logo-d{display:none!important}
@@ -154,11 +154,14 @@ footer{border-top:1px solid var(--line);padding-top:28px;margin-top:8px}
 .about .cols{grid-template-columns:repeat(2,1fr)}
 @media (max-width:700px){.about .cols{grid-template-columns:1fr}}
 .about .tagline{margin-bottom:12px}
-
+ 
 .ddm.r{left:auto;right:0;min-width:240px;max-width:calc(100vw - 32px);transform-origin:top right}
 @media (max-width:640px){nav{gap:0;flex-wrap:wrap}nav>a,.dd>.ddb{padding:8px 10px;font-size:14.5px;gap:4px}}
 @media (max-width:400px){nav>a,.dd>.ddb{padding:8px 7px;font-size:14px}.ddb svg{width:14px;height:14px}}
 @media (max-width:640px){.dd{position:static}.ddm,.ddm.r{left:16px;right:16px;min-width:0;max-width:none;top:calc(100% + 2px);transform-origin:top center}}
+.vid{margin:0;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:16/9;max-width:900px}
+.vid video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.vid-na{margin:0;padding:18px 20px;border:2px dashed var(--line);border-radius:14px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -240,9 +243,14 @@ function home(){
  +'<div class="col wide"><h3>Alamat dan Kontak Sekolah</h3><p>Jl. Tugu Karya I No.1A No. 256, RT.005/RW.003, Poris Plawad Utara, Kec. Cipondoh, Kota Tangerang, Banten 15141.</p><p style="margin:0">WA Center: <a href="https://wa.me/6285779657771" target="_blank" rel="noopener">0857-7965-7771</a> · Panitia SPMB: <a href="https://wa.me/628118883040" target="_blank" rel="noopener">0811-888-3040</a> · Situs resmi: <a href="https://prudentschool.sch.id" target="_blank" rel="noopener">prudentschool.sch.id</a></p><div class="chips"><a href="https://www.instagram.com/prudent.school" target="_blank" rel="noopener" style="text-decoration:none"><span>Instagram</span></a><a href="https://www.youtube.com/@smkprudentschoolkotang" target="_blank" rel="noopener" style="text-decoration:none"><span>YouTube</span></a><a href="https://www.tiktok.com/@smk.prudent.school" target="_blank" rel="noopener" style="text-decoration:none"><span>TikTok</span></a><a href="https://www.facebook.com/share/1ArSdwiaDk/" target="_blank" rel="noopener" style="text-decoration:none"><span>Facebook</span></a></div></div>'
  +'</div></section>';
 }
+var VIDEO_DIR="videos/";
+function vidNA(el){var f=el.closest("figure");if(f){var p=document.createElement("p");p.className="vid-na";p.textContent="Video belum tersedia.";f.replaceWith(p)}}
+function vid(k){var m=M[k],a=VIDEO_DIR+encodeURIComponent(m.n)+".mp4",b=VIDEO_DIR+encodeURIComponent(m.f)+".mp4";
+ return '<h2 class="sec">Video '+m.n+'</h2><figure class="vid"><video controls playsinline preload="metadata" poster="'+PHOTO[k]+'" aria-label="Video jurusan '+m.n+'"><source src="'+a+'" type="video/mp4"><source src="'+b+'" type="video/mp4" onerror="vidNA(this)">Browser Anda tidak mendukung pemutaran video.</video></figure>'}
 function major(k){
  var m=M[k],h='<div style="--c:var('+m.c+')"><section class="hero2"><div class="hbg" style="background-image:url('+PHOTO[k]+')"></div><div><b class="abbr">'+m.n+'</b><h1>'+m.f+'</h1><p>'+m.s+'</p></div>'+art(k)+'</section><div class="intro">';
  h+=m.intro.map(function(p){return m.ph?ph(p):'<p>'+p+'</p>'}).join("")+'</div>';
+ h+=vid(k);
  h+='<h2 class="sec">Fokus Pembelajaran '+m.n+'</h2><div class="cols">';
  m.fokus.forEach(function(f){
   var ol=f[2]&&typeof f[2][0]==="string";h+='<div class="col'+(ol?' wide':'')+'">'+(f[0]?'<h3>'+f[0]+'</h3>':'')+(f[1]?'<p>'+f[1]+'</p>':'');
@@ -284,3 +292,4 @@ window.addEventListener("hashchange",function(){if(document.startViewTransition&
 </script>
 </body>
 </html>
+ 
